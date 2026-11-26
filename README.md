@@ -1,6 +1,12 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/logo.png" alt="Drift Beacon" width="420">
+</p>
+
 # Drift Beacon
 
 *A deep charcoal dark theme with luminous teal and cyan accents, designed to reveal the right amount of subtle yet meaningful contrast often needed to guide you through unpredictable digression currents.*
+
+![Drift Beacon in VS Code](https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/screenshot.png)
 
 Drift Beacon is a deep charcoal dark theme for Visual Studio Code, illuminated by crisp teal and cyan accents. Designed for long coding sessions, it minimizes eye strain while keeping active tabs, selections, and key syntax easy to spot—like a signal light cutting through dark water.
 
@@ -18,25 +24,25 @@ Drift Beacon is a deep charcoal dark theme for Visual Studio Code, illuminated b
 
 ## Palette
 
-| Role | Color |
-|---|---|
-| Window frame, title bar, activity bar, status bar | `#050607` |
-| Editor | `#0E1113` |
-| Side panels (Explorer, chat) | `#263137` |
-| Panel outlines | `#2DD4BF` at 60% |
-| Teal accent | `#2DD4BF` |
-| Cyan focus / active icon | `#22D3EE` |
-| UI text / editor text | `#EEF3F6` / `#E6EDF3` |
+| | Role | Color |
+| :-: | --- | --- |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/050607.png" width="56" height="24"> | Window frame, title bar, activity bar, status bar | `#050607` |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/0E1113.png" width="56" height="24"> | Editor | `#0E1113` |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/263137.png" width="56" height="24"> | Side panels (Explorer, chat) | `#263137` |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/2DD4BF.png" width="56" height="24"> | Teal accent, panel outlines | `#2DD4BF` |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/22D3EE.png" width="56" height="24"> | Cyan focus, active icon | `#22D3EE` |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/EEF3F6.png" width="56" height="24"> | UI text | `#EEF3F6` |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/E6EDF3.png" width="56" height="24"> | Editor text | `#E6EDF3` |
 
-| Syntax | Color |
-|---|---|
-| Keyword | `#4FD1C5` |
-| Function | `#67E8F9` |
-| Type | `#93C5FD` |
-| String | `#E9C46A` |
-| Number | `#F4A261` |
-| Constant | `#F78C6C` |
-| Comment | `#7F939D` *italic* |
+| | Syntax | Color |
+| :-: | --- | --- |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/4FD1C5.png" width="56" height="24"> | Keyword | `#4FD1C5` |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/67E8F9.png" width="56" height="24"> | Function | `#67E8F9` |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/93C5FD.png" width="56" height="24"> | Type | `#93C5FD` |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/E9C46A.png" width="56" height="24"> | String | `#E9C46A` |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/F4A261.png" width="56" height="24"> | Number | `#F4A261` |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/F78C6C.png" width="56" height="24"> | Constant | `#F78C6C` |
+| <img src="https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/swatches/7F939D.png" width="56" height="24"> | Comment | `#7F939D` *italic* |
 
 Drift Beacon also colors the newer VS Code "modern" layout (floating panels, `surface.border`, `modernActivityBarItem.*`), so panel outlines and the active activity bar icon pick up the teal accent on recent VS Code versions.
 

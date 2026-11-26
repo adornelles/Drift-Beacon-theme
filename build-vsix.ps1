@@ -9,7 +9,8 @@ $repo  = $pkg.repository.url
 function Esc([string]$s) { [Security.SecurityElement]::Escape($s) }
 
 New-Item -ItemType Directory -Force (Join-Path $stage 'extension\themes'), (Join-Path $stage 'extension\images') | Out-Null
-foreach ($f in 'package.json','README.md','CHANGELOG.md','LICENSE') { Copy-Item (Join-Path $root $f) (Join-Path $stage "extension\$f") }
+foreach ($f in 'package.json','README.md','CHANGELOG.md') { Copy-Item (Join-Path $root $f) (Join-Path $stage "extension\$f") }
+Copy-Item (Join-Path $root 'LICENSE') (Join-Path $stage 'extension\LICENSE.txt')  # vsce packages the license as LICENSE.txt
 Copy-Item (Join-Path $root 'themes\*.json') (Join-Path $stage 'extension\themes')
 Copy-Item (Join-Path $root $pkg.icon) (Join-Path $stage "extension\$($pkg.icon)")
 
@@ -19,8 +20,8 @@ $types = @'
   <Default Extension=".json" ContentType="application/json"/>
   <Default Extension=".md" ContentType="text/markdown"/>
   <Default Extension=".png" ContentType="image/png"/>
+  <Default Extension=".txt" ContentType="text/plain"/>
   <Default Extension=".vsixmanifest" ContentType="text/xml"/>
-  <Default Extension="" ContentType="application/octet-stream"/>
 </Types>
 '@
 [IO.File]::WriteAllText((Join-Path $stage '[Content_Types].xml'), $types)
@@ -41,6 +42,10 @@ $manifest = @"
       <Property Id="Microsoft.VisualStudio.Code.ExtensionDependencies" Value="" />
       <Property Id="Microsoft.VisualStudio.Code.ExtensionPack" Value="" />
       <Property Id="Microsoft.VisualStudio.Code.ExtensionKind" Value="ui,workspace" />
+      <Property Id="Microsoft.VisualStudio.Code.LocalizedLanguages" Value="" />
+      <Property Id="Microsoft.VisualStudio.Code.EnabledApiProposals" Value="" />
+      <Property Id="Microsoft.VisualStudio.Code.ExecutesCode" Value="false" />
+      <Property Id="Microsoft.VisualStudio.Code.PreRelease" Value="false" />
       <Property Id="Microsoft.VisualStudio.Services.Links.Source" Value="$repo" />
       <Property Id="Microsoft.VisualStudio.Services.Links.Getstarted" Value="$repo" />
       <Property Id="Microsoft.VisualStudio.Services.Links.GitHub" Value="$repo" />
@@ -51,7 +56,7 @@ $manifest = @"
       <Property Id="Microsoft.VisualStudio.Services.GitHubFlavoredMarkdown" Value="true" />
       <Property Id="Microsoft.VisualStudio.Services.Content.Pricing" Value="Free" />
     </Properties>
-    <License>extension/LICENSE</License>
+    <License>extension/LICENSE.txt</License>
     <Icon>extension/$($pkg.icon)</Icon>
   </Metadata>
   <Installation>
@@ -62,7 +67,7 @@ $manifest = @"
     <Asset Type="Microsoft.VisualStudio.Code.Manifest" Path="extension/package.json" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Services.Content.Details" Path="extension/README.md" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Services.Content.Changelog" Path="extension/CHANGELOG.md" Addressable="true" />
-    <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE" Addressable="true" />
+    <Asset Type="Microsoft.VisualStudio.Services.Content.License" Path="extension/LICENSE.txt" Addressable="true" />
     <Asset Type="Microsoft.VisualStudio.Services.Icons.Default" Path="extension/$($pkg.icon)" Addressable="true" />
   </Assets>
 </PackageManifest>

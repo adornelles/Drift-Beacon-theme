@@ -1,0 +1,41 @@
+# Packages Drift Beacon with the official vsce and publishes it to the
+# Visual Studio Marketplace through Trusted Publishing (OIDC, no stored token).
+# Runs only when started by hand: Actions tab -> "Publish to Marketplace" -> Run workflow.
+name: Publish to Marketplace
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to the Marketplace (uncheck to only build the .vsix)"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Package with vsce
+        run: |
+          npx --yes @vscode/vsce@latest --version
+          npx --yes @vscode/vsce@latest package --out drift-beacon.vsix
+
+      - name: Keep the .vsix as a downloadable artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: drift-beacon-vsix
+          path: drift-beacon.vsix
+
+      - name: Publish (Trusted Publishing / OIDC)
+        if: ${{ inputs.publish }}
+        run: npx --yes @vscode/vsce@latest publish --oidc --packagePath drift-beacon.vsix

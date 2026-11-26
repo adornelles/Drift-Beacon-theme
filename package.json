@@ -1,0 +1,44 @@
+{
+  "name": "drift-beacon",
+  "displayName": "Drift Beacon",
+  "description": "Deep charcoal theme with luminous teal accents to guide you through unpredictable currents.",
+  "version": "1.0.0",
+  "publisher": "adornelles",
+  "author": "adornelles",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "galleryBanner": {
+    "color": "#0E1113",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/adornelles/Drift-Beacon-theme"
+  },
+  "bugs": {
+    "url": "https://github.com/adornelles/Drift-Beacon-theme/issues"
+  },
+  "homepage": "https://github.com/adornelles/Drift-Beacon-theme#readme",
+  "keywords": [
+    "dark",
+    "charcoal",
+    "teal",
+    "cyan",
+    "minimal"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Themes"
+  ],
+  "contributes": {
+    "themes": [
+      {
+        "label": "Drift Beacon",
+        "uiTheme": "vs-dark",
+        "path": "./themes/drift-beacon-color-theme.json"
+      }
+    ]
+  }
+}

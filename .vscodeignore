@@ -1,0 +1,5 @@
+.git/**
+.gitignore
+build-vsix.ps1
+images/screenshot*
+**/*.vsix

@@ -8,6 +8,10 @@
 
 ![Drift Beacon in VS Code](https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/screenshot.png)
 
+### In the editor
+
+![Drift Beacon editor: JavaScript sample with the charcoal side panel, teal activity bar and status bar](https://raw.githubusercontent.com/adornelles/Drift-Beacon-theme/main/images/editor.jpg)
+
 Drift Beacon is a deep charcoal dark theme for Visual Studio Code, illuminated by crisp teal and cyan accents. Designed for long coding sessions, it minimizes eye strain while keeping active tabs, selections, and key syntax easy to spot—like a signal light cutting through dark water.
 
 ## Features
